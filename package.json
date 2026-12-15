@@ -1,0 +1,12 @@
+{
+  "name": "marketplace",
+  "private": true,
+  "scripts": {
+    "setup:all": "pnpm -C backend install && pnpm -C frontend install && node -e \"const f=require('fs');f.existsSync('backend/.env')||f.copyFileSync('backend/.env.example','backend/.env')\" && pnpm -C backend db:setup",
+    "dev": "concurrently -k -n api,web -c green,yellow \"pnpm -C backend dev\" \"pnpm -C frontend dev\"",
+    "check": "pnpm -C backend check && pnpm -C frontend check"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
