@@ -1,6 +1,5 @@
-import { ErrorState } from '@shared/components/ui/ErrorState';
+import { ErrorState } from "@shared/components/ui/ErrorState";
 
-/** Catches render errors so the person never sees a blank screen. */
 export function RouteError() {
   return (
     <ErrorState
